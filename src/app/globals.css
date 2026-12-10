@@ -2339,3 +2339,27 @@ html.cit-morph .hero-wm .citora-wm { visibility: hidden; }
   .hero-wm .citora-wm { max-width: 78%; }
   .hero-tag { margin-top: 24px; font-size: 30px; }
 }
+
+
+/* ── "Works across" row, same as /citora ── */
+.hero-engines { bottom: 0; }
+.hero-engines .works {
+  display: flex; align-items: center; gap: 48px; padding: 28px 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.hero-engines .works-label {
+  font-family: var(--font-mono-new); font-size: 11px; font-weight: 400; letter-spacing: .08em;
+  text-transform: uppercase; color: rgba(255,255,255,0.44); line-height: 1.4;
+}
+.hero-engines .engine-row { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 56px; list-style: none; margin: 0; padding: 0; }
+.hero-engines .engine-row li { display: flex; }
+.hero-engines .engine {
+  display: inline-flex; align-items: center; line-height: 1; white-space: nowrap;
+  font-family: var(--font-display); font-size: 18px; font-weight: 400; letter-spacing: -0.01em; color: rgba(255,255,255,0.7);
+}
+@media (max-width: 768px) {
+  .hero-engines .works { flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px 0 28px; }
+  .hero-engines .engine-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; width: 100%; }
+  .hero-engines .engine { font-size: 17px; }
+  .hero { padding-bottom: 210px; }
+}

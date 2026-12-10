@@ -864,12 +864,15 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hero-engines anim d4">
-          <div className="container hero-engines-inner">
-            <span className="hero-bottom-label">{s.ai_covers}</span>
-            <span className="engine-name">ChatGPT</span>
-            <span className="engine-name">Claude</span>
-            <span className="engine-name">Gemini</span>
-            <span className="engine-name">Perplexity</span>
+          <div className="container">
+            <div className="works">
+              <span className="works-label">{s.ai_covers}</span>
+              <ul className="engine-row">
+                {['ChatGPT', 'Claude', 'Gemini', 'Perplexity'].map((n) => (
+                  <li key={n}><span className="engine">{n}</span></li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
         <div className="hero-fade" aria-hidden />
