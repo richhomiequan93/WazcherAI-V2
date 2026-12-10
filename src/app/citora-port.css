@@ -1200,3 +1200,6 @@
 /* sit above the old page's fixed astronaut background layer */
 .cz { position: relative; z-index: 1; }
 .cz .tone-ink2 { background: #000; }
+
+/* CJK titles: only break at spaces, so a phrase like 'AI 的回答' never splits mid-word */
+.cz[data-lang='zh-TW'] .h2, .cz[data-lang='zh-CN'] .h2 { word-break: keep-all; overflow-wrap: anywhere; }
