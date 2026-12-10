@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import StarField from './StarField';
+import { ShiftSection, CitoraBeats } from './cz/CzSections';
+import '../app/citora-port.css';
 
 const T: Record<string, Record<string, string>> = {
   en: {
@@ -788,38 +790,11 @@ export default function HomePage() {
 
 
 
-      {/* ── PROBLEM - scroll word reveal ── */}
-      <section className="rev-section">
-        <div className="rev-tag">{s.prob_tag}</div>
-        <div className="rev-text" ref={revealRef}>
-          {s.prob_reveal.split(' ').map((word, i) => (
-            <span key={i} className="rev-word" style={{opacity:0.12}}>{word}{' '}</span>
-          ))}
-        </div>
-      </section>
+      {/* ── THE SHIFT (from /citora) ── */}
+      <ShiftSection lang={lang} />
 
-
-      {/* ── FEATURES ── */}
-      <section id="features">
-        <div className="container">
-          <div className="feat-layout">
-            <div className="feat-left">
-              <div className="s-tag">{s.feat_tag}</div>
-              <h2 className="feat-left-title">{s.feat_title}</h2>
-              <p className="feat-left-sub">{s.feat_sub}</p>
-            </div>
-            <div className="feat-right">
-              {FEATURES.map(({key}) => (
-                <div key={key} className="feat-glass-card">
-                  <h3>{s[`${key}_title` as keyof typeof s]}</h3>
-                  <span className="feature-badge">{s[`${key}_badge` as keyof typeof s]}</span>
-                  <p>{s[`${key}_body` as keyof typeof s]}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ── SEE IT. FIND IT. HIT IT. (from /citora), replaces "Six Modules. One Platform." ── */}
+      <CitoraBeats lang={lang} />
 
       {/* ── HOW IT WORKS - scroll rocket ── */}
       <div className="hiw-wrapper" ref={hiwWrapRef}>
