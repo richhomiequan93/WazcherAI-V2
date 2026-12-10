@@ -14,9 +14,10 @@
   --text:           #ffffff;
   --text2:          rgba(255,255,255,0.58);
   --text3:          rgba(255,255,255,0.32);
-  --font-body:      var(--font-jakarta), system-ui, sans-serif;
-  --font-display:   var(--font-bricolage), system-ui, sans-serif;
-  --font-serif:     var(--font-bricolage), system-ui, sans-serif;
+  --font-body:      var(--font-inter), "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  --font-display:   var(--font-funnel), "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  --font-serif:     var(--font-funnel), "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  --font-mono-new:  var(--font-fmono), ui-monospace, monospace;
 }
 
 html { scroll-behavior: smooth; }
@@ -387,16 +388,16 @@ body {
 .hero-title {
   font-size: clamp(48px, 6vw, 88px);
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   margin-bottom: 24px;
-  font-weight: 800;
+  font-weight: 400;
   font-family: var(--font-display);
 }
 .hero-title > span { display: block; }
 .hero-title .serif {
   font-family: var(--font-display);
   font-style: normal;
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: -0.03em;
 }
 .hero-title .accent { color: var(--text); font-size: clamp(56px, 7vw, 100px); letter-spacing: -0.055em; }
@@ -534,10 +535,10 @@ body {
 .stat-item:last-child { border-right: none; }
 .stat-num {
   font-size: clamp(40px,5.5vw,72px);
-  font-weight: 800;
+  font-weight: 400;
   color: #000;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   margin-bottom: 10px;
   font-family: var(--font-display);
 }
@@ -612,7 +613,7 @@ body {
 }
 .s-title {
   font-size: clamp(36px,4.5vw,64px);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1.02;
   letter-spacing: -0.035em;
   margin-bottom: 20px;
@@ -653,7 +654,7 @@ body {
   padding: 0 48px;
   font-family: var(--font-display);
   font-size: clamp(20px, 2.6vw, 40px);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.18;
   letter-spacing: -0.03em;
   color: white;
@@ -724,7 +725,7 @@ body {
 .feat-left-title {
   font-family: var(--font-display);
   font-size: clamp(30px, 3.2vw, 50px);
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.1;
   margin-bottom: 20px;
@@ -801,7 +802,7 @@ body {
 .step-num {
   font-size: 11px;
   letter-spacing: 0.1em;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--primary);
   text-transform: uppercase;
   margin-bottom: 16px;
@@ -922,7 +923,7 @@ body {
   flex:1; background:rgba(255,255,255,0.09);
   border:1px solid rgba(255,255,255,0.1);
   border-radius:8px; padding:5px 14px;
-  font-size:11.5px; color:rgba(255,255,255,0.5); font-family:ui-monospace,monospace;
+  font-size:11.5px; color:rgba(255,255,255,0.5); font-family:var(--font-mono-new);
   text-align:center; max-width:260px; margin:0 auto;
 }
 .mock-browser-body {
@@ -1094,7 +1095,7 @@ body {
   background:linear-gradient(to bottom, rgba(56,215,24,1), rgba(28,170,0,0.75));
   opacity:1;
 }
-.plat-ab-pct { font-size:18px; font-weight:800; color:var(--text2); font-family:var(--font-display); }
+.plat-ab-pct { font-size:18px; font-weight: 400; color:var(--text2); font-family:var(--font-display); }
 .plat-ab-pct.win { color:var(--primary); }
 .win-badge {
   font-size:9px; background:rgba(251,191,36,0.15); color:#fbbf24;
@@ -1178,7 +1179,7 @@ body {
   animation:plat-fade-up 0.35s ease both;
 }
 .plat-stat-val {
-  font-size:28px; font-weight:800; color:var(--primary);
+  font-size:28px; font-weight: 400; color:var(--primary);
   letter-spacing:-0.03em; font-family:var(--font-display);
   margin-bottom:4px;
 }
@@ -1313,7 +1314,7 @@ body {
 .hiw-title-text {
   font-family: var(--font-display);
   font-size: clamp(26px, 3.6vw, 52px);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: var(--text);
@@ -1475,7 +1476,7 @@ body {
 /* Plan name */
 .plan-tier {
   font-size: 28px;
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: -0.02em;
   font-family: var(--font-display);
   margin-bottom: 6px;
@@ -1637,10 +1638,10 @@ body {
 }
 .score-val {
   font-size: 44px;
-  font-weight: 800;
+  font-weight: 400;
   color: var(--primary);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   font-family: var(--font-display);
 }
 .score-lbl { font-size: 11px; color: var(--text3); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -1722,9 +1723,9 @@ body {
 }
 .contact-info h2 {
   font-size: clamp(36px,4vw,58px);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1.08;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   margin-bottom: 20px;
   font-family: var(--font-display);
 }
@@ -1910,7 +1911,7 @@ footer {
   background: var(--primary-muted);
   border: 2px solid var(--primary-border);
   display: flex; align-items: center; justify-content: center;
-  font-size: 15px; font-weight: 800;
+  font-size: 15px; font-weight: 400;
   color: var(--primary);
   font-family: var(--font-display);
   position: relative; flex-shrink: 0;
@@ -1923,7 +1924,7 @@ footer {
   border: 2px solid var(--card2);
 }
 .quiz-panel-name {
-  font-weight: 700; font-size: 14px;
+  font-weight: 400; font-size: 14px;
   font-family: var(--font-display);
   color: var(--text);
 }
@@ -1949,7 +1950,7 @@ footer {
   background: var(--primary-muted);
   border: 1px solid var(--primary-border);
   display: flex; align-items: center; justify-content: center;
-  font-size: 9px; font-weight: 800;
+  font-size: 9px; font-weight: 400;
   color: var(--primary); flex-shrink: 0;
   font-family: var(--font-display);
 }
@@ -2050,11 +2051,10 @@ footer {
 }
 .quiz-heading {
   font-size: clamp(32px, 3.2vw, 52px);
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.05;
   font-family: var(--font-display);
-  text-transform: uppercase;
   margin-bottom: 20px;
 }
 .quiz-sub {
@@ -2108,7 +2108,7 @@ footer {
   color: var(--primary); font-weight: 700; margin-bottom: 6px;
 }
 .quiz-rec-plan {
-  font-size: 28px; font-weight: 800;
+  font-size: 28px; font-weight: 400;
   letter-spacing: -0.03em; margin-bottom: 10px;
   font-family: var(--font-display);
 }

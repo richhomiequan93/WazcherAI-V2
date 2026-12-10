@@ -360,6 +360,9 @@ const QUIZ: Record<string, {
   },
 };
 
+/** "The Cycle That Never Stops Working" section, hidden for now. */
+const SHOW_CYCLE = false;
+
 const STEP_KEYS = ['s1','s2','s3','s4','s5'] as const;
 // Node Y positions as fraction of sticky container height
 const HIW_POSITIONS = [0.30, 0.43, 0.56, 0.70, 0.83];
@@ -796,7 +799,8 @@ export default function HomePage() {
       {/* ── SEE IT. FIND IT. HIT IT. (from /citora), replaces "Six Modules. One Platform." ── */}
       <CitoraBeats lang={lang} />
 
-      {/* ── HOW IT WORKS - scroll rocket ── */}
+      {/* ── HOW IT WORKS - scroll rocket ── (hidden for now; flip SHOW_CYCLE to bring it back) */}
+      {SHOW_CYCLE && (
       <div className="hiw-wrapper" ref={hiwWrapRef}>
         <div className="hiw-sticky">
           <div className="hiw-heading">
@@ -830,6 +834,7 @@ export default function HomePage() {
           ))}
         </div>
       </div>
+      )}
 
       {/* ── PLATFORM TABS ── */}
       <section className="section section-bg2" id="platform">

@@ -1,18 +1,6 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans, Funnel_Display, Inter, Fragment_Mono } from "next/font/google";
+import { Funnel_Display, Inter, Fragment_Mono } from "next/font/google";
 import "./globals.css";
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-bricolage",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
-});
 
 const funnel = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -28,7 +16,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${jakarta.variable} ${funnel.variable} ${inter.variable} ${fmono.variable}`}>
+    <html lang="en" className={`${funnel.variable} ${inter.variable} ${fmono.variable}`}>
       <head>
         <script
           type="application/ld+json"
