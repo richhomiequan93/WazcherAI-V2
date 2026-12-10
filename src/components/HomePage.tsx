@@ -3,18 +3,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import StarField from './StarField';
 
 const T: Record<string, Record<string, string>> = {
   en: {
     nav_product:'Product', nav_features:'Features', nav_pricing:'Pricing',
     nav_why:'Why Us', nav_faq:'FAQ', nav_contact:'Contact', nav_cta:'Get Started',
     hero_badge:'AI Marketing · Get Cited Now',
-    hero_line1:'WE BRING',
-    hero_line2:'AI VISIBILITY',
-    hero_line3:'TO BRANDS',
-    hero_sub:'Wazcher is an authorized Citora partner. Get your brand cited by the AI engines your customers already trust.',
-    hero_cta1:'Get Started', hero_cta2:'See How It Works',
-    ai_covers:'Covers:',
+    hero_line1:'We bring',
+    hero_line2:'AI visibility',
+    hero_line3:'to brands.',
+    hero_sub:'Get your brand cited by ChatGPT, Claude, Gemini and Perplexity, the AI engines your customers already ask.',
+    hero_cta1:'Get started', hero_cta2:'See how it works',
+    ai_covers:'Works across',
     vision_tag:'Your AI Future',
     vision_title:'Your Future in AI Is Here.',
     stat1:'4', stat1_lbl:'AI Engines Monitored',
@@ -144,9 +145,9 @@ const T: Record<string, Record<string, string>> = {
     hero_line1:'讓你的品牌',
     hero_line2:'在 AI 時代',
     hero_line3:'被看見。',
-    hero_sub:'Wazcher 是 Citora 的授權代理商。讓你的品牌出現在客戶已在使用的 AI 引擎推薦清單裡。',
+    hero_sub:'讓你的品牌出現在 ChatGPT、Claude、Gemini 與 Perplexity 的回答裡，也就是你的客戶已經在問的地方。',
     hero_cta1:'立即開始', hero_cta2:'了解更多',
-    ai_covers:'支援引擎：',
+    ai_covers:'支援引擎',
     vision_tag:'你的 AI 未來',
     vision_title:'你的 AI 未來 就在此刻。',
     stat1:'4', stat1_lbl:'個 AI 引擎覆蓋',
@@ -702,24 +703,24 @@ export default function HomePage() {
             <img src="/logo.png" alt="Wazcher" />
           </a>
 
-          {/* Desktop pill */}
+          {/* Desktop nav: flat, no pill */}
           <div className="nav-right">
             <ul className="nav-links">
               <li><a href="#features">{s.nav_features}</a></li>
               <li><a href="#pricing">{s.nav_pricing}</a></li>
-              <li><a href="#why">{s.nav_why}</a></li>
               <li><a href="#contact">{s.nav_contact}</a></li>
             </ul>
-            <div className="nav-pill-divider" />
             <div className="lang-dropdown-wrap">
               <button
-                className={`lang-dropdown-btn${langOpen ? ' open' : ''}`}
+                className={`lang-trigger${langOpen ? ' open' : ''}`}
                 onClick={() => setLangOpen(v => !v)}
+                aria-label="Language"
               >
-                {lang === 'en' ? 'EN' : '繁中'}
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
-                  <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                  <path d="M1.6 8h12.8M8 1.6c1.9 1.9 2.7 4 2.7 6.4S9.9 12.5 8 14.4M8 1.6C6.1 3.5 5.3 5.6 5.3 8s.8 4.5 2.7 6.4" fill="none" stroke="currentColor" strokeWidth="1.2" />
                 </svg>
+                <span>{lang === 'en' ? 'EN' : '繁中'}</span>
               </button>
               {langOpen && (
                 <div className="lang-dropdown-menu">
@@ -728,12 +729,11 @@ export default function HomePage() {
                 </div>
               )}
             </div>
-            <a href="#contact" className="btn btn-primary" style={{marginLeft:4}}>{s.nav_cta}</a>
+            <a href="#contact" className="btn btn-primary btn-nav">{s.nav_cta}<span className="btn-arrow" aria-hidden>→</span></a>
           </div>
 
           {/* Hamburger button - mobile only */}
           <button className="nav-hamburger" onClick={() => setMenuOpen(v => !v)} aria-label="Toggle menu">
-            <span className={`ham-line${menuOpen ? ' open' : ''}`} />
             <span className={`ham-line${menuOpen ? ' open' : ''}`} />
             <span className={`ham-line${menuOpen ? ' open' : ''}`} />
           </button>
@@ -758,30 +758,32 @@ export default function HomePage() {
 
       {/* ── HERO ── */}
       <section className="hero">
+        <StarField />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/hero-bg.jpg" alt="" aria-hidden className="hero-bg-img" />
         <div className="hero-overlay" aria-hidden />
         <div className="container">
           <div className="hero-content">
-            <h1 className="hero-title">
-              <span className="serif anim d1">{s.hero_line1}</span>
-              <span className="accent anim d2">{s.hero_line2}</span>
-              <span className="anim d3">{s.hero_line3}</span>
+            <h1 className="hero-title anim d1">
+              {s.hero_line1} {s.hero_line2}<br />{s.hero_line3}
             </h1>
-            <p className="hero-sub anim d3">{s.hero_sub}</p>
-            <div className="hero-ctas anim d4">
-              <a href="#contact" className="btn btn-primary btn-lg">{s.hero_cta1}</a>
-              <a href="#features" className="btn btn-ghost btn-lg">{s.hero_cta2}</a>
-            </div>
-            <div className="hero-bottom anim d4">
-              <span className="hero-bottom-label">{s.ai_covers}</span>
-              <span className="engine-pill"><span className="engine-dot" style={{background:'#4ade80'}} />ChatGPT</span>
-              <span className="engine-pill"><span className="engine-dot" style={{background:'#fb923c'}} />Claude</span>
-              <span className="engine-pill"><span className="engine-dot" style={{background:'#60a5fa'}} />Gemini</span>
-              <span className="engine-pill"><span className="engine-dot" style={{background:'#a78bfa'}} />Perplexity</span>
+            <p className="hero-sub anim d2">{s.hero_sub}</p>
+            <div className="hero-ctas anim d3">
+              <a href="#contact" className="btn btn-primary btn-lg">{s.hero_cta1}<span className="btn-arrow" aria-hidden>→</span></a>
+              <a href="#features" className="btn-text">{s.hero_cta2}<span className="btn-arrow" aria-hidden>→</span></a>
             </div>
           </div>
         </div>
+        <div className="hero-engines anim d4">
+          <div className="container hero-engines-inner">
+            <span className="hero-bottom-label">{s.ai_covers}</span>
+            <span className="engine-name">ChatGPT</span>
+            <span className="engine-name">Claude</span>
+            <span className="engine-name">Gemini</span>
+            <span className="engine-name">Perplexity</span>
+          </div>
+        </div>
+        <div className="hero-fade" aria-hidden />
       </section>
 
 

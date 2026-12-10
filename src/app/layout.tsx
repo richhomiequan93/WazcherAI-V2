@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans, Funnel_Display, Inter, Fragment_Mono } from "next/font/google";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -14,6 +14,10 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
 });
 
+const funnel = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const fmono = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-fmono", display: "swap" });
+
 export const metadata: Metadata = {
   title: "Wazcher | Get Your Brand Cited by ChatGPT, Claude & Gemini",
   description:
@@ -24,7 +28,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${jakarta.variable} ${funnel.variable} ${inter.variable} ${fmono.variable}`}>
       <head>
         <script
           type="application/ld+json"
