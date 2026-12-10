@@ -2303,3 +2303,39 @@ footer {
 .hero-engines-inner { border-top: 0; position: relative; }
 .hero-engines-inner::before { content: ''; position: absolute; top: 0; left: 28px; right: 28px; height: 1px; background: rgba(255,255,255,0.12); }
 @media (max-width: 768px) { .hero-engines-inner::before { left: 20px; right: 20px; } }
+
+
+/* ── CITORA HERO + NAV MORPH (copied from /citora) ── */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.hero-wm { margin: 0; line-height: 0; color: #fff; }
+.hero-wm .citora-wm { display: block; width: 100%; max-width: 560px; height: auto; }
+.hero-tag {
+  margin-top: 36px; font-family: var(--font-display); font-weight: 300;
+  font-size: clamp(30px, 3.2vw, 46px); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance;
+}
+.hero .hero-tag + .hero-sub { margin-top: 18px; }
+.nav-brand-cit { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.nav-cit-logo { display: block; color: #fff; line-height: 0; }
+.nav-cit-logo .citora-wm { height: 21px; width: auto; display: block; }
+.nav-parent {
+  display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono-new);
+  font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; line-height: 1;
+  color: rgba(255,255,255,0.44); white-space: nowrap; text-decoration: none; transition: color .2s ease;
+}
+.nav-parent-back { display: inline-flex; width: 0; overflow: hidden; opacity: 0; transition: width .2s ease, opacity .2s ease; }
+.nav-parent:hover { color: #fff; }
+.nav-parent:hover .nav-parent-back { width: 10px; opacity: 1; }
+@media (hover: none) { .nav-parent-back { width: 10px; opacity: 1; } }
+.nav-brand-morph .nav-cit-logo { transform-origin: 0 0; will-change: transform; position: relative; z-index: 2; }
+.nav-brand-morph .nav-cit-logo.cit-big { width: var(--cit-nw); height: var(--cit-nh); overflow: visible; }
+.nav-brand-morph .nav-cit-logo.cit-big .citora-wm { width: calc(var(--cit-nw) * var(--cit-k)); height: calc(var(--cit-nh) * var(--cit-k)); max-width: none; }
+html:not(.cit-morph):not(.cit-morph-off) .nav-brand-morph .nav-cit-logo { visibility: hidden; }
+html.cit-morph .hero-wm .citora-wm { visibility: hidden; }
+.nav-brand-morph .nav-parent { opacity: 0; transform: translateY(-3px); pointer-events: none; transition: opacity .3s ease, transform .3s ease, color .2s ease; }
+.nav-brand-morph.cit-landed .nav-parent, html.cit-morph-off .nav-brand-morph .nav-parent { opacity: 1; transform: none; pointer-events: auto; }
+/* keep the bar clear while the logo is in flight; it turns solid once the logo lands */
+.navbar.scrolled:not(:has(.cit-landed)) { background: transparent; border-bottom-color: transparent; }
+@media (max-width: 768px) {
+  .hero-wm .citora-wm { max-width: 78%; }
+  .hero-tag { margin-top: 24px; font-size: 30px; }
+}

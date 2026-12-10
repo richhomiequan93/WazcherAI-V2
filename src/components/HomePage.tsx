@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import StarField from './StarField';
+import { CitoraWordmark } from './CitoraWordmark';
 import { ShiftSection, CitoraBeats } from './cz/CzSections';
 import '../app/citora-port.css';
 
@@ -15,7 +16,8 @@ const T: Record<string, Record<string, string>> = {
     hero_line1:'We bring',
     hero_line2:'AI visibility',
     hero_line3:'to brands.',
-    hero_sub:'Get your brand cited by ChatGPT, Claude, Gemini and Perplexity, the AI engines your customers already ask.',
+    hero_tag:'Be the answer AI gives.', product_of:'A Wazcher product',
+    hero_sub:'See whether AI mentions and cites your brand, and get recommended.',
     hero_cta1:'Get started', hero_cta2:'See how it works',
     ai_covers:'Works across',
     vision_tag:'Your AI Future',
@@ -145,9 +147,10 @@ const T: Record<string, Record<string, string>> = {
     nav_why:'為什麼選我們', nav_faq:'常見問題', nav_contact:'聯絡我們', nav_cta:'立即開始',
     hero_badge:'AI 行銷 · 立刻讓品牌被引用',
     hero_line1:'讓你的品牌',
+    hero_tag:'成為 AI 給出的答案。', product_of:'Wazcher 旗下產品',
     hero_line2:'在 AI 時代',
     hero_line3:'被看見。',
-    hero_sub:'讓你的品牌出現在 ChatGPT、Claude、Gemini 與 Perplexity 的回答裡，也就是你的客戶已經在問的地方。',
+    hero_sub:'看清 AI 有沒有提到、引用你的品牌，讓 AI 推薦你。',
     hero_cta1:'立即開始', hero_cta2:'了解更多',
     ai_covers:'支援引擎',
     vision_tag:'你的 AI 未來',
@@ -602,6 +605,74 @@ export default function HomePage() {
     localStorage.setItem('wlang', l);
   }
 
+  /*
+   * Same as /citora: the header starts with no logo. The big hero wordmark is the logo, and as
+   * the page scrolls it travels up and shrinks until it lands in the header slot; then
+   * "A Wazcher product" fades in under it and the bar turns solid.
+   */
+  const brandRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const brand = brandRef.current;
+    const logo = brand?.querySelector<HTMLElement>('.nav-cit-logo');
+    const hero = document.querySelector<SVGElement>('.hero-wm .citora-wm');
+    const root = document.documentElement;
+    if (!brand || !logo || !hero) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('cit-morph-off');
+      return () => root.classList.remove('cit-morph-off');
+    }
+    let N = { x: 0, y: 0, w: 1 };
+    let H = { x: 0, y: 0, w: 1 };
+    let K = 1;
+    let raf = 0;
+    const measure = () => {
+      logo.classList.remove('cit-big');
+      logo.style.transform = 'none';
+      const n = logo.getBoundingClientRect();
+      const h = hero.getBoundingClientRect();
+      N = { x: n.left, y: n.top, w: n.width || 1 };
+      H = { x: h.left, y: h.top + window.scrollY, w: h.width || 1 };
+      K = Math.max(1, H.w / N.w);
+      logo.style.setProperty('--cit-nw', `${n.width}px`);
+      logo.style.setProperty('--cit-nh', `${n.height}px`);
+      logo.style.setProperty('--cit-k', String(K));
+    };
+    const ease = (p: number) => p * p * (3 - 2 * p);
+    const paint = () => {
+      raf = 0;
+      const dist = Math.max(1, H.y - N.y);
+      const p = Math.min(1, Math.max(0, window.scrollY / dist));
+      const top = H.y - Math.min(window.scrollY, dist);
+      const e = ease(p);
+      const scale = H.w / N.w + (1 - H.w / N.w) * e;
+      const left = H.x + (N.x - H.x) * e;
+      logo.classList.toggle('cit-big', p < 1);
+      logo.style.transform = p >= 1 ? 'none' : `translate3d(${left - N.x}px, ${top - N.y}px, 0) scale(${scale / K})`;
+      brand.classList.toggle('cit-landed', p >= 1);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    const onResize = () => { measure(); paint(); };
+    measure();
+    paint();
+    root.classList.add('cit-morph');
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    const ro = new ResizeObserver(onResize);
+    ro.observe(hero);
+    document.fonts?.ready.then(onResize);
+    const late = window.setTimeout(onResize, 900);
+    return () => {
+      window.clearTimeout(late);
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      ro.disconnect();
+      root.classList.remove('cit-morph');
+      logo.classList.remove('cit-big');
+      logo.style.transform = '';
+    };
+  }, []);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -704,9 +775,20 @@ export default function HomePage() {
       {/* ── NAVBAR ── */}
       <nav className={`navbar${scrolled ? ' scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}>
         <div className="container navbar-inner">
-          <a href="#" className="nav-logo">
-            <img src="/logo.png" alt="Wazcher" />
-          </a>
+          {/* Citora leads; the big hero wordmark flies up into this slot, then "A Wazcher product" appears */}
+          <div className="nav-brand-cit nav-brand-morph" ref={brandRef}>
+            <a href="#" className="nav-cit-logo" aria-label="Citora">
+              <CitoraWordmark />
+            </a>
+            <a href="https://wazcher.com" className="nav-parent">
+              <span className="nav-parent-back" aria-hidden="true">
+                <svg viewBox="0 0 12 12" width="10" height="10">
+                  <path d="M7.5 2.5L4 6l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+                </svg>
+              </span>
+              {s.product_of}
+            </a>
+          </div>
 
           {/* Desktop nav: flat, no pill */}
           <div className="nav-right">
@@ -769,11 +851,13 @@ export default function HomePage() {
         <div className="hero-overlay" aria-hidden />
         <div className="container">
           <div className="hero-content">
-            <h1 className="hero-title anim d1">
-              {s.hero_line1} {s.hero_line2}<br />{s.hero_line3}
+            <h1 className="hero-wm">
+              <CitoraWordmark />
+              <span className="sr-only">Citora</span>
             </h1>
-            <p className="hero-sub anim d2">{s.hero_sub}</p>
-            <div className="hero-ctas anim d3">
+            <p className="hero-tag anim d2">{s.hero_tag}</p>
+            <p className="hero-sub anim d3">{s.hero_sub}</p>
+            <div className="hero-ctas anim d4">
               <a href="#contact" className="btn btn-primary btn-lg">{s.hero_cta1}<span className="btn-arrow" aria-hidden>→</span></a>
               <a href="#features" className="btn-text">{s.hero_cta2}<span className="btn-arrow" aria-hidden>→</span></a>
             </div>
