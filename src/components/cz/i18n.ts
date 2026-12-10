@@ -54,7 +54,7 @@ const en = {
   },
   shift: {
     label: 'The shift',
-    title: 'Discovery moved into the answer.',
+    title: 'Brands now get found in AI answers, not search results.',
     sub: 'AI does not rank. It recommends a few brands in one paragraph.',
     stats: [
       { n: '900', u: 'M', d: 'People who use ChatGPT every week', s: 'Reported by TechCrunch, February 2026' },
@@ -273,7 +273,7 @@ const zhTW: Dict = {
   },
   shift: {
     label: '轉變',
-    title: '品牌被看見的地方，\n從搜尋結果變成了 AI\u00a0的回答。',
+    title: '品牌\u200b不再靠\u200b搜尋結果\u200b被看見，\n而是靠 AI\u00a0的回答。',
     sub: 'AI 不排名，只在一段話裡推薦少數幾個品牌。',
     stats: [
       { n: '9', u: '億', d: '每週使用 ChatGPT 的人數', s: 'TechCrunch 報導，2026 年 2 月' },
@@ -475,7 +475,7 @@ const zhCN: Dict = {
   },
   shift: {
     label: '变化',
-    title: '品牌被看见的地方，\n从搜索结果变成了 AI\u00a0的回答。',
+    title: '品牌\u200b不再靠\u200b搜索结果\u200b被看见，\n而是靠 AI\u00a0的回答。',
     sub: 'AI 不排名，只在一段话里推荐少数几个品牌。',
     stats: [
       { n: '9', u: '亿', d: '每周使用 ChatGPT 的人数', s: 'TechCrunch 报道，2026 年 2 月' },
